@@ -475,14 +475,37 @@
 <ul>
 <li><em>C语言中给变量命名需要遵守的规则:</em><br> <em>1.只能有字母(A-Z,a-z)，数字(0-9)，下划线(_)构成，特殊字母不行</em><br> <em>2.开头只能以字母和下划线</em><br> <em>3.大小写区分，通常用小写字母命名变量，用大写字母表示符号常量(#define PI 3.14)</em><br> <em>4.不能用关键字命名</em><br><img src="/picture/7.png"></li>
 </ul>
-<h2 id="3-基本数据类型"><a href="#3-基本数据类型" class="headerlink" title="3.基本数据类型"></a>3.<em>基本数据类型</em></h2><ul>
+<h2 id="3-基本数据类型与字符串"><a href="#3-基本数据类型与字符串" class="headerlink" title="3.基本数据类型与字符串"></a>3.<em>基本数据类型与字符串</em></h2><ul>
 <li><em>char–字符型，占用一个字节</em></li>
 <li><em>int–整型</em></li>
 <li><em>float–单精度浮点型</em></li>
 <li><em>double–双精度浮点型</em></li>
+<li><em>bool–布尔类型</em><br> bool 是 C 语言的布尔类型，它只有两个取值：<br> • true：代表 “真 &#x2F; 成立 &#x2F; 有错”（本质是数字 1）<br> • false：代表 “假 &#x2F; 不成立 &#x2F; 没错”（本质是数字 0<br> 使用 bool 的前置条件 ：要在 C 语言里用 bool，必须在代码开头加头文件：</li>
 </ul>
-<h3 id="字符串"><a href="#字符串" class="headerlink" title="字符串"></a>字符串</h3><p> <em>C语言没有专门为储存字符串设计一个单独的类型，我们只需在内存找一块空间，然后存放一串字符类型的变量即可</em><br> <em>声明字符串的语法</em><br> <em>char 变量名[数量]</em><br> <em>对其赋值，然后通过索引号来获得字符</em><br> <em>变量名[索引号]&#x3D;字符</em><br> <em>简化版：char 变量名[]&#x3D;”fishC” 即可。</em></p>
-<h1 id="4-常量与宏定义"><a href="#4-常量与宏定义" class="headerlink" title="4.常量与宏定义"></a>4.<em>常量与宏定义</em></h1><h2 id="常量"><a href="#常量" class="headerlink" title="常量"></a><em>常量</em></h2><ul>
+ <pre class="line-numbers language-C" data-language="C"><code class="language-C">#include &lt;stdbool.h&gt; &#x2F;&#x2F; 不加这个，编译器不认识bool&#x2F;true&#x2F;false<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+ <pre class="line-numbers language-C" data-language="C"><code class="language-C"> &#x2F;&#x2F; 第一步：初始化标记为“没错”（false）
+bool invalid &#x3D; false;
+
+&#x2F;&#x2F; 第二步：如果除数为0，把标记改成“有错”（true）
+if (op2 &#x3D;&#x3D; 0) &#123;
+    invalid &#x3D; true; &#x2F;&#x2F; 标记：程序出错了（除数为零）
+&#125;
+
+&#x2F;&#x2F; 第三步：最后统一判断标记
+if (invalid) &#123; &#x2F;&#x2F; 如果标记是“有错”
+    printf(&quot;除数不能为零\n&quot;);
+&#125; else &#123; &#x2F;&#x2F; 如果标记是“没错”
+    printf(&quot;结果是：%.2f\n&quot;, result);
+&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>先理解核心：bool invalid 是一个 “对错标记”</p>
+<h3 id="字符串"><a href="#字符串" class="headerlink" title="字符串"></a>字符串</h3><p> <em>C语言没有专门为储存字符串设计一个单独的类型，我们只需在内存找一块空间，然后存放一串字符类型的变量即可</em><br> <em>声明字符串的语法</em><br> <em>char 变量名[数量]</em><br> <em>对其赋值，然后通过索引号来获得字符</em><br> <em>变量名[索引号]&#x3D;字符</em><br> <em>简化版：char 变量名[]&#x3D;”fishC” 即可。</em><br> <pre class="line-numbers language-C" data-language="C"><code class="language-C">char int[6] &#x3D; &quot;fishC&quot;;
+int i;
+if(!(i &gt;&#x3D; 0 &amp;&amp; i &lt;&#x3D; 5 &amp;&amp; printf(&quot;%c\n&quot;, ch[i])))<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></p>
+<ul>
+<li>1.首先我们知道字符串”Fishc”实际是’F’,’i’,’s’,’h’,’c’,’\0’，且序号从0开始取6个位置，即0~5。然后我做程序,当时输入5，想看看是否能打印出0，结果发现显示的是空格，问一下ai,<strong>（\0是字符串结束符，ASCII 码为 0，是不可见字符,如果想要ASCII码只需将%c改为%d）</strong></li>
+<li>2.<strong>小括号优先</strong>先执行 i &gt;&#x3D; 0 &amp;&amp; i &lt;&#x3D; 5 &amp;&amp; printf(…)：<br>当i&#x3D;5时，i&gt;&#x3D;0 &amp;&amp; i&lt;&#x3D;5为真，然后执行printf(“%c\n”, ch[5])（输出ch[5]即\0）</li>
+</ul>
+<h1 id="4-常量与宏定义"><a href="#4-常量与宏定义" class="headerlink" title="4.常量与宏定义"></a>4.<em>常量与宏定义</em></h1><h2 id="4-常量"><a href="#4-常量" class="headerlink" title="4.常量"></a>4.<em>常量</em></h2><ul>
 <li><em>整型常量–520，30</em></li>
 <li><em>实数常量–3.14，5.12</em></li>
 <li><em>字符常量:</em><br> ** <em>可见字符–’a’,’b’,’c’</em><br> ** <em>转义字符–’d’,’\n’</em></li>
@@ -494,8 +517,44 @@
 <ul>
 <li><em>内存机构最小的查询地址单位，比特-Byte</em><br><em>CPU能读懂的最小单位：比特位，bit,b</em><br><em>1Byte&#x3D;8bit</em><br> <em>负数表示：10001111</em><br> <em>正数表示：00001111</em><br> <em>右边第一个位为符号的鉴别位置</em></li>
 </ul>
-<h2 id="6-算数运算符"><a href="#6-算数运算符" class="headerlink" title="6.算数运算符"></a>6.算数运算符</h2><p> <em>5 &#x2F; 3 &#x3D; 1(整数的除法舍弃小数)</em><br> <em>5.0 &#x2F; 3.0 &#x3D; 1.666667(带小数点不舍弃)</em><br> <em>运算符的作用对象叫操作数，操作数多少个叫多少目</em><br> <em>用运算符和括号将操作数连接起来的式子，成为表达式</em><br> <em>如果一个整形加上一个小数，那么系统会(将占位置比较小的数转换为较大的数，用来保证精度)将整形转换为小数</em><br> <em>1 + 2.0 &#x3D; 3.0</em>   <em>1 + 1.9 &#x3D; 2.9</em></p>
+<h2 id="运算符与逻辑"><a href="#运算符与逻辑" class="headerlink" title="运算符与逻辑"></a>运算符与逻辑</h2><h3 id="6-算数运算符"><a href="#6-算数运算符" class="headerlink" title="6.算数运算符"></a>6.算数运算符</h3><p> <em>5 &#x2F; 3 &#x3D; 1(整数的除法舍弃小数)</em><br> <em>5.0 &#x2F; 3.0 &#x3D; 1.666667(带小数点不舍弃)</em><br> <em>运算符的作用对象叫操作数，操作数多少个叫多少目</em><br> <em>用运算符和括号将操作数连接起来的式子，成为表达式</em><br> <em>如果一个整形加上一个小数，那么系统会(将占位置比较小的数转换为较大的数，用来保证精度)将整形转换为小数</em><br> <em>1 + 2.0 &#x3D; 3.0</em>  || <em>1 + 1.9 &#x3D; 2.9</em></p>
 <h3 id="强制运算符"><a href="#强制运算符" class="headerlink" title="强制运算符"></a>强制运算符</h3><p> <em>总结来说就是忽略数据类型，比如上述整形加小数为小数，那我就要结果为整形，只需在小数前加上强制运算即可</em><br> <em>1 + (int)2.0 &#x3D; 3</em>    <em>1 + (int)1.9 &#x3D; 2</em><br> <em>注：小数变整形依旧遵循舍去小数部分原则</em> </p>
+<h3 id="逻辑运算符"><a href="#逻辑运算符" class="headerlink" title="逻辑运算符"></a>逻辑运算符</h3><p> ! 是 C 语言里的逻辑非运算符，作用是把布尔值（真 &#x2F; 假）反过来：<br> • 如果 condition 为 真（非 0） → !condition 为 假（0）<br> • 如果 condition 为 假（0） → !condition 为 真（非 0）<br> 因此 while (!condition) 等价于： <strong>只要 condition 是假（0），就一直执行循环体；一旦 condition 为真（非 0），就退出循环。</strong> </p>
+<h2 id="循环语句"><a href="#循环语句" class="headerlink" title="循环语句"></a>循环语句</h2><pre class="line-numbers language-C" data-language="C"><code class="language-C">while ((ch &#x3D; getchar()) &#x3D;&#x3D; &#39; &#39;)
+    ; &#x2F;&#x2F; 空语句（循环体什么都不做，只执行条件判断）<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>• ch &#x3D; getchar()：调用getchar()从**输入缓冲区(这个理解会重要：相当于你在黑板上将存的数据完美写出，每次取走就相当于擦掉，每次会取下一个)**读取一个字符，并存到变量ch里；<br>• (ch &#x3D; getchar()) &#x3D;&#x3D; ‘ ‘：判断刚读取的字符是否是空格字符（’ ‘）；<br>• while(…) ;：如果是空格，就重复执行 “读字符 + 判断”；直到读取到的字符不是空格，循环结束。<br>读取大写字母个数的程序</p>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c"><span class="token comment">// 5. 核心循环：逐字符读取输入，直到遇到换行符('\n')停止</span>
+    <span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>ch <span class="token operator">=</span> <span class="token function">getchar</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token char">'\n'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li>为什么ch定义为int而非char？<br>getchar()的返回值是int类型（范围更大），除了返回字符 ASCII 码，还会返回EOF（值为 - 1，代表输入结束），用int能兼容这两种情况；</li>
+<li>while语句后不能接 ‘;’<br>while(条件); 表示循环体是空语句（只执行条件判断，不执行任何逻辑</li>
+</ul>
+<pre class="line-numbers language-c" data-language="c"><code class="language-c"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h></span></span>
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">&#123;</span>
+       <span class="token keyword">int</span> ch<span class="token punctuation">;</span>
+       <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"请输入一段字母串:"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+       
+       
+       <span class="token keyword">while</span><span class="token punctuation">(</span><span class="token punctuation">(</span>ch<span class="token operator">=</span><span class="token function">getchar</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token char">'\n'</span><span class="token punctuation">)</span>
+<span class="token punctuation">&#123;</span>       <span class="token keyword">if</span><span class="token punctuation">(</span>ch<span class="token operator">>=</span><span class="token char">'A'</span> <span class="token operator">&amp;&amp;</span> ch<span class="token operator">&lt;=</span><span class="token char">'Z'</span><span class="token punctuation">)</span>
+       <span class="token punctuation">&#123;</span>
+                ch<span class="token operator">=</span>ch<span class="token operator">+</span><span class="token number">32</span><span class="token punctuation">;</span>
+       <span class="token punctuation">&#125;</span>
+       <span class="token keyword">else</span> <span class="token keyword">if</span><span class="token punctuation">(</span>ch<span class="token operator">>=</span><span class="token char">'a'</span> <span class="token operator">&amp;&amp;</span>ch<span class="token operator">&lt;=</span><span class="token char">'z'</span><span class="token punctuation">)</span>
+       <span class="token punctuation">&#123;</span>
+                ch<span class="token operator">=</span>ch<span class="token operator">-</span><span class="token number">32</span><span class="token punctuation">;</span>
+       <span class="token punctuation">&#125;</span>
+       <span class="token function">putchar</span><span class="token punctuation">(</span>ch<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span>
+        <span class="token function">putchar</span><span class="token punctuation">(</span><span class="token char">'\n'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ul>
+<li>putchar是 C 语言标准库函数（定义在&lt;stdio.h&gt;中），核心作用是输出 1 个字符，用法非常单一：<br>看起来putchar输出了 “一整串字符”，但本质上它依然只输出单个字符，是循环让它实现了 “输出字符串” 的效果，我拆开来给你讲清楚： 1. 先纠正核心认知：putchar永远只输出「一个字符」 putchar(ch) 的底层逻辑是：每次调用，只向屏幕输出 1 个字符（对应ch的当前值），它本身没有 “输出字符串” 的能力。 你看到的 “输出整串字符”，是因为putchar被放在了while循环里 ——循环调用putchar，逐个输出字符，最终拼接成了字符串。<br>1.<strong>输入缓冲区的 “读取指针” 机制</strong></li>
+<li>while((ch&#x3D;getchar()) !&#x3D; ‘\n’) 不会一直读第一个字母，因为getchar()是 <strong>“消费式读取”</strong>：每调用一次，就从输入缓冲区中 “取走” 一个字符，且不会回头，读取指针会自动往后移。</li>
+</ul>
 
                 
             </div>
