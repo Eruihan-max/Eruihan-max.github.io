@@ -445,7 +445,7 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2025-11-17
+                    2026-11-27
                 </div>
                 
 
@@ -661,7 +661,8 @@ python3 <span class="token parameter variable">-m</span> http.server <span class
 Serving HTTP on <span class="token number">0.0</span>.0.0 port <span class="token number">9004</span> <span class="token punctuation">(</span>http://0.0.0.0:9004/<span class="token punctuation">)</span> <span class="token punctuation">..</span>.<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <p>此处我们把网页拖挂服务放在9004端口，对应url是http:&#x2F;&#x2F;靶机地址：9004&#x2F;toto，而我们靶机地址是192.168.52.129，对应的url就是<a target="_blank" rel="noopener" href="http://192.168.52.129:9004/toto%EF%BC%8C%E6%89%A7%E8%A1%8C%E6%89%98%E7%AE%A1%E7%9A%84%E6%84%8F%E4%B9%89%E5%B0%B1%E6%98%AF%E6%88%91%E4%BB%AC%E6%8A%8A%E5%AE%83%E6%8C%82%E5%9C%A8%E7%BD%91%E4%B8%8A%EF%BC%8C%E7%84%B6%E5%90%8E%E6%88%91%E4%BB%AC%E6%89%8D%E8%83%BD%E4%BB%8E%E4%B8%AD%E4%B8%8B%E8%BD%BD%E4%B8%8B%E6%9D%A5%E3%80%82">http://192.168.52.129:9004/toto，执行托管的意义就是我们把它挂在网上，然后我们才能从中下载下来。</a><br>下载toto文件：</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">weget http://192.168.52.129:9004/toto<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<p>那么用IDA分析ELF文件，就是刚刚拿到的文件，给了我们uid和gid,就是谁设置的，以及谁能执行，id命令就是显示你当前的id，并且是从环境变量里面获取的，如果我们伪造一个id放到环境变量中，让sh执行我们的假id，它就可以以假id即John去执行，我们从而略过权限。<br><img src="/picture/18.h.png"><br>那么我们回到之前的www的bash窗口，并新开一个terminal,执行penelope，稳固我们的交互式<br><img src="/picture/19.h.png"><br>并把上面的Netcat + named pipe复制到下面来，得到更优雅的交互式。<br><img src="/picture/20.h.png"><br>然后我们进入John家目录下的tcp,创建一个id文件，写入如下代码：</p>
+<p>那么用IDA分析ELF文件，就是刚刚拿到的文件，给了我们uid和gid,就是谁设置的，以及谁能执行，id命令就是显示你当前的id，并且是从环境变量里面获取的，如果我们伪造一个id放到环境变量中，让sh执行我们的假id，它就可以以假id即John去执行，我们从而略过权限。<br><img src="/picture/18.h.png"><br>那么我们回到之前的www的bash窗口，并新开一个terminal,执行penelope，稳固我们的交互式<br><img src="/picture/19.h.png"><br>并把上面的Netcat + named pipe复制到下面来，得到更优雅的交互式。<br><img src="/picture/20.h.png"></p>
+<h2 id="提权至root"><a href="#提权至root" class="headerlink" title="提权至root"></a>提权至root</h2><p>然后我们进入John家目录下的tcp,创建一个id文件，写入如下代码：</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">www-data@darkhole:/tmp$ <span class="token function">cat</span> <span class="token function">id</span>
 <span class="token operator">!</span><span class="token comment">#/bin/bash</span>
 <span class="token function">bash</span>
@@ -753,7 +754,7 @@ root@darkhole:~<span class="token comment"># </span><span aria-hidden="true" cla
                     </i>
                 </span>
                 <span class="reprint-info">
-                    <a href="http://example.com/2025/11/17/darkhole%E6%B8%97%E9%80%8F%E5%A4%8D%E7%8E%B0/">http://example.com/2025/11/17/darkhole%E6%B8%97%E9%80%8F%E5%A4%8D%E7%8E%B0/</a>
+                    <a href="http://example.com/2026/11/27/darkhole%E6%B8%97%E9%80%8F%E5%A4%8D%E7%8E%B0/">http://example.com/2026/11/27/darkhole%E6%B8%97%E9%80%8F%E5%A4%8D%E7%8E%B0/</a>
                 </span>
             </div>
             <div class="reprint__notice">
@@ -958,48 +959,12 @@ root@darkhole:~<span class="token comment"># </span><span aria-hidden="true" cla
 <article id="prenext-posts" class="prev-next articles">
     <div class="row article-row">
         
-        <div class="article col s12 m6" data-aos="fade-up">
+        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
             <div class="article-badge left-badge text-color">
-                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
-            <div class="card">
-                <a href="/2025/11/17/UotFCTF-web/">
-                    <div class="card-image">
-                        
-                        
-                        <img src="/medias/featureimages/16.jpg" class="responsive-img" alt="UotFCTF-web">
-                        
-                        <span class="card-title">UotFCTF-web</span>
-                    </div>
-                </a>
-                <div class="card-content article-content">
-                    <div class="summary block-with-text">
-                        
-                            
-                        
-                    </div>
-                    <div class="publish-info">
-                        <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2025-11-17
-                        </span>
-                        <span class="publish-author">
-                            
-                            <i class="fas fa-user fa-fw"></i>
-                            于瑞含-Eruihan
-                            
-                        </span>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-        
-        
-        <div class="article col s12 m6" data-aos="fade-up">
-            <div class="article-badge right-badge text-color">
-                本篇&nbsp;<i class="far fa-dot-circle"></i>
+                <i class="far fa-dot-circle"></i>&nbsp;本篇
             </div>
             <div class="card">
-                <a href="/2025/11/17/darkhole%E6%B8%97%E9%80%8F%E5%A4%8D%E7%8E%B0/">
+                <a href="/2026/11/27/darkhole%E6%B8%97%E9%80%8F%E5%A4%8D%E7%8E%B0/">
                     <div class="card-image">
                         
                         
@@ -1016,7 +981,7 @@ root@darkhole:~<span class="token comment"># </span><span aria-hidden="true" cla
                     </div>
                     <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2025-11-17
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-11-27
                             </span>
                         <span class="publish-author">
                             
@@ -1027,6 +992,43 @@ root@darkhole:~<span class="token comment"># </span><span aria-hidden="true" cla
                     </div>
                 </div>
 
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/03/20/Python/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/0.jpg" class="responsive-img" alt="">
+                        
+                        <span class="card-title"></span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-03-20
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-user fa-fw"></i>
+                            于瑞含-Eruihan
+                            
+                        </span>
+                    </div>
+                </div>
                 
             </div>
         </div>
